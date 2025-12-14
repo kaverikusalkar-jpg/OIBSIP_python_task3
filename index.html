@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App - Neon Theme</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg,#ff6ec4,#7873f5,#4ade80,#60a5fa);
+        background-size: 400% 400%;
+        animation: gradientMove 10s infinite alternate;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    @keyframes gradientMove {
+        0% {background-position: 0 50%;}
+        100% {background-position: 100% 50%;}
+    }
+
+    .container {
+        width: 380px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 25px;
+        padding: 25px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 0 25px rgba(255,255,255,0.4);
+        animation: fade 1s ease-in-out;
+        text-align: center;
+    }
+
+    @keyframes fade {
+        from {opacity: 0; transform: scale(0.9);}
+        to {opacity: 1; transform: scale(1);}
+    }
+
+    h2 {
+        color: #ffffff;
+        font-size: 28px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px #fff;
+    }
+
+    input {
+        width: 65%;
+        padding: 10px;
+        border-radius: 20px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        margin-right: 5px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        background: #ff9f1c;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffbf69;
+        transform: scale(1.05);
+    }
+
+    .weather-box {
+        margin-top: 20px;
+        background: rgba(255,255,255,0.25);
+        padding: 20px;
+        border-radius: 20px;
+        color: #fff;
+        box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .icon {
+        font-size: 60px;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌈 Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Search</button>
+
+    <div id="result" class="weather-box"></div>
+</div>
+
+<script>
+    const API_KEY = "f48c535e89e01589b770f0615634f0e8";
+
+    async function getWeather() {
+        const city = document.getElementById("city").value;
+        const result = document.getElementById("result");
+
+        if (city === "") {
+            result.innerHTML = "Please enter a city!";
+            return;
+        }
+
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod === "404") {
+            result.innerHTML = "City not found!";
+            return;
+        }
+
+        result.innerHTML = `
+            <div class="icon">☀️</div>
+            <h3>${data.name}, ${data.sys.country}</h3>
+            <p>🌡 Temperature: <b>${data.main.temp}°C</b></p>
+            <p>☁ Condition: <b>${data.weather[0].description}</b></p>
+            <p>💧 Humidity: <b>${data.main.humidity}%</b></p>
+            <p>🍃 Wind: <b>${data.wind.speed} m/s</b></p>
+        `;
+    }
+</script>
+
+</body>
+</html>
